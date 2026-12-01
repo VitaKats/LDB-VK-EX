@@ -1,1 +1,198 @@
+1
+SELECT *
+FROM personne_matricule;
+
+----------------------------
+2
+SELECT nom_complet, ville, telephone
+FROM personne_matricule;
+--------------------------------
+3
+SELECT nom_complet, ville, telephone
+FROM personne_matricule
+WHERE email = 'lina@mail.com';
+
+Lina Vermeulen
+Mons
+0000 00 01 04
+
+---------------------------------
+4
+SELECT nom_complet, telephone
+FROM personne_matricule
+WHERE ville = 'Liège';
+
+Adam Renard *
+0000 00 01 08
+Camille Laurent * 
+0000 00 01 02
+Anna Robin
+0000 00 01 16
+
+------------------------------
+5
+SELECT nom_complet, telephone
+FROM personne_matricule
+WHERE ville = 'Liège' AND langue_parlee = 'français';
+
+Adam Renard *
+0000 00 01 08
+Camille Laurent *
+0000 00 01 02
+
+------------------------------
+
+1 = 23 Lignes dans 7 colonnes (nom_complet, date_naissance, email, telephone, ville, adresse_contact, langue_parlee)
+2 = 23 Lignes dans 3 colonnes (nom_complet, ville, telephone)
+
+--------------------------------
+
+4 et 5
+* = apparrition dans 4 et 5 = Adam Renard, Camille Laurent
+
+ --------------------------------
+ Solo ex:  1
+
+SELECT * FROM `VitKat_personne_matricule`
+WHERE date_naissance LIKE '%-12-01';
+
+Resultats:
+Camille Laurent
+1996-12-01
+atelier@mail.com
+0000 00 01 01
+Namur
+8 rue des Ateliers, 5000 Namur
+français
+Lila Bernard
+2001-12-01
+lila@mail.com
+0000 00 01 09
+Tournai
+2 rue du Marais, 7500 Tournai
+français
+
+Camille Laurent et Lila Bernard sont les seules personnes qui ont leur date de naissance le 1er decembre.
+
+-------------------------------------
+Solo ex: 2
+
+SELECT * FROM `VitKat_personne_matricule` WHERE adresse_contact LIKE '%Liège%';
+
+Resultats:
+Adam Renard
+1997-07-03
+adam@mail.com
+0000 00 01 08
+Liège
+5 rue Basse, 4000 Liège
+français
+Camille Laurent
+1988-04-16
+camille.liege@mail.com
+0000 00 01 02
+Liège
+4 rue du Verger, 4000 Liège
+français
+Anna Robin
+2000-05-29
+anna@mail.com
+0000 00 01 16
+Liège
+6 rue du Bois, 4000 Liège
+italien
+
+Adam Renard, Camille Laurent et Anna Robin Sont les seules personnes qui ont leur adresse de contact à Liege.
+
+Adam 
+5 rue Basse, 4000 Liège
+
+Camille 
+4 rue du Verger, 4000 Liège
+
+Anna 
+6 rue du Bois, 4000 Liège
+
+------------------------------
+Traitement des 7 messages:
+1: 
+Insertion:
+SELECT * FROM `VitKat_personne_matricule` WHERE email LIKE '%jules@mail.com%';
+Et apres
+UPDATE `VitKat_personne_matricule`
+SET telephone = '0000 00 02 11'
+WHERE nom_complet LIKE '%Jules Adam%';
+2:
+SELECT * FROM `VitKat_personne_matricule` WHERE email LIKE '%mila@mail.com%';
+et apres
+UPDATE `VitKat_personne_matricule` SET langue_parlee = 'néerlandais.' WHERE nom_complet LIKE '%Mila Denis%';
+3:
+SELECT * FROM `VitKat_personne_matricule` WHERE email LIKE '%yara@mail.com%';
+et apres
+UPDATE `VitKat_personne_matricule`
+SET adresse_contact = '11 rue du Marché, 5000 Namur%'
+WHERE nom_complet LIKE '%Yara Fontaine%';
+4:
+SELECT * FROM `VitKat_personne_matricule` WHERE email LIKE '%nina@mail.com%';
+et apres
+UPDATE `VitKat_personne_matricule`
+SET date_naissance = '1998-09-15'
+WHERE nom_complet LIKE '%Nina Lemaire%';
+5:
+SELECT * FROM `VitKat_personne_matricule` WHERE email LIKE '%camille.liege@mail.com%';
+et apres
+UPDATE `VitKat_personne_matricule`
+SET telephone = '0000 00 02 14'
+WHERE nom_complet LIKE '%Camille Laurent%';
+6:
+SELECT * FROM `VitKat_personne_matricule` WHERE email LIKE '%ines@mail.com%';
+et apres
+UPDATE `VitKat_personne_matricule`
+SET adresse_contact = '18 rue du Parc, 4000 Liège%'
+WHERE nom_complet LIKE '%Inès Moreau%';
+7:
+UPDATE `VitKat_personne_matricule`
+SET email = 'lina@mail.com'
+WHERE nom_complet LIKE '%Lila Bernard%';
+
+
+-----------------------------------------
+
+Pour la personne qui assurera la prochaine permanence, relancez à l’identique les trois SELECT de la fiche 2. Comparez chaque tableau affiché avec sa copie conservée avant les messages.
+
+
+l'insertions:
+SELECT COUNT(*) AS nombre_de_membres
+FROM personne_matricule;
+Resultat: 23
+
+SELECT *
+FROM personne_matricule;
+Resultat: 23
+
+SELECT nom_complet, ville, telephone
+FROM personne_matricule
+WHERE email = 'lina@mail.com';
+Resultat: 1
+
+          Lina Vermeulen
+          Mons
+          0000 00 01 04
+
+-----------------------------------------------
+1:
+0000 00 02 14
+000 00 02 11
+
+2:
+je n'ai pas compris cette question... desoler!!!!!!
+
+3:
+Lina Vermeulen et Lila Bernard sont celles que je peux appeler a lina@mail.com
+
+--------------------
+1: 7 Lignes modifier 
+2: je trouve Lila Bernard et Lina Vermeulen
+3: Il's demandent beaucoup! bon je rigole. Je trouve que tout est bon sauf que dans le future on auras des soucis a cause de l'email lina@email.com parceque il y as 2 personnes qui l'onts, si on a pas une maniere de les identifier ca seras un gros soucis.
+
 
